@@ -70,7 +70,7 @@ jobs:
           - name: "ubuntu-py316"
             python: "3.16"
             os: ubuntu-latest
-            tox_env: "py316"
+            tox_env: "py316-xdist"
             use_coverage: true
 
     continue-on-error: ${{ matrix.xfail && true || false }}
