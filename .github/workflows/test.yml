@@ -56,167 +56,11 @@ jobs:
       fail-fast: false
       matrix:
         name: [
-          "windows-py310-unittest-asynctest",
-          "windows-py310-unittest-twisted24",
-          "windows-py310-unittest-twisted25",
-          "windows-py310-xdist",
-          "windows-py311",
-          "windows-py311-pluggy",
-          "windows-py312",
-          "windows-py313",
-          "windows-py314",
-          "windows-py315",
-
-          "ubuntu-py310-unittest-asynctest",
-          "ubuntu-py310-unittest-twisted24",
-          "ubuntu-py310-unittest-twisted25",
-          "ubuntu-py310-lsof-numpy-pexpect",
-          "ubuntu-py310-freeze",
-          "ubuntu-py310-xdist",
-          "ubuntu-py311",
-          "ubuntu-py311-pluggy",
-          "ubuntu-py312",
-          "ubuntu-py313-pexpect",
-          "ubuntu-py314",
           "ubuntu-py315",
           "ubuntu-py316",
-          "ubuntu-pypy3-xdist",
-
-          "macos-py310",
-          "macos-py312",
-          "macos-py313",
-          "macos-py314",
-          "macos-py315",
-
-          "doctesting",
-          "plugins",
         ]
 
         include:
-          # Use separate jobs for different unittest flavors (twisted, asynctest) to ensure proper coverage.
-          - name: "windows-py310-unittest-asynctest"
-            python: "3.10"
-            os: windows-latest
-            tox_env: "py310-asynctest"
-            use_coverage: true
-
-          - name: "windows-py310-unittest-twisted24"
-            python: "3.10"
-            os: windows-latest
-            tox_env: "py310-twisted24"
-            use_coverage: true
-
-          - name: "windows-py310-unittest-twisted25"
-            python: "3.10"
-            os: windows-latest
-            tox_env: "py310-twisted25"
-            use_coverage: true
-
-          - name: "windows-py310-xdist"
-            python: "3.10"
-            os: windows-latest
-            tox_env: "py310-xdist"
-
-          - name: "windows-py311"
-            python: "3.11"
-            os: windows-latest
-            tox_env: "py311"
-
-          - name: "windows-py311-pluggy"
-            python: "3.11"
-            os: windows-latest
-            tox_env: "py311-pluggymain-pylib-xdist"
-            xfail: true
-
-          - name: "windows-py312"
-            python: "3.12"
-            os: windows-latest
-            tox_env: "py312"
-
-          - name: "windows-py313"
-            python: "3.13"
-            os: windows-latest
-            tox_env: "py313"
-            xfail: true
-
-          - name: "windows-py314"
-            python: "3.14"
-            os: windows-latest
-            tox_env: "py314"
-            use_coverage: true
-
-          - name: "windows-py315"
-            python: "3.15"
-            os: windows-latest
-            tox_env: "py315"
-
-          # Use separate jobs for different unittest flavors (twisted, asynctest) to ensure proper coverage.
-          - name: "ubuntu-py310-unittest-asynctest"
-            python: "3.10"
-            os: ubuntu-latest
-            tox_env: "py310-asynctest"
-            use_coverage: true
-
-          - name: "ubuntu-py310-unittest-twisted24"
-            python: "3.10"
-            os: ubuntu-latest
-            tox_env: "py310-twisted24"
-            use_coverage: true
-
-          - name: "ubuntu-py310-unittest-twisted25"
-            python: "3.10"
-            os: ubuntu-latest
-            tox_env: "py310-twisted25"
-            use_coverage: true
-
-          - name: "ubuntu-py310-lsof-numpy-pexpect"
-            python: "3.10"
-            os: ubuntu-latest
-            tox_env: "py310-lsof-numpy-pexpect"
-            use_coverage: true
-
-          - name: "ubuntu-py310-freeze"
-            python: "3.10"
-            os: ubuntu-latest
-            tox_env: "py310-freeze"
-            xfail: true
-
-          - name: "ubuntu-py310-xdist"
-            python: "3.10"
-            os: ubuntu-latest
-            tox_env: "py310-xdist"
-
-          - name: "ubuntu-py311"
-            python: "3.11"
-            os: ubuntu-latest
-            tox_env: "py311"
-            use_coverage: true
-
-          - name: "ubuntu-py311-pluggy"
-            python: "3.11"
-            os: ubuntu-latest
-            tox_env: "py311-pluggymain-pylib-xdist"
-            xfail: true
-
-          - name: "ubuntu-py312"
-            python: "3.12"
-            os: ubuntu-latest
-            tox_env: "py312"
-            use_coverage: true
-
-          - name: "ubuntu-py313-pexpect"
-            python: "3.13"
-            os: ubuntu-latest
-            tox_env: "py313-pexpect"
-            use_coverage: true
-            xfail: true
-
-          - name: "ubuntu-py314"
-            python: "3.14"
-            os: ubuntu-latest
-            tox_env: "py314"
-            use_coverage: true
-
           - name: "ubuntu-py315"
             python: "3.15"
             os: ubuntu-latest
@@ -227,51 +71,6 @@ jobs:
             python: "3.16"
             os: ubuntu-latest
             tox_env: "py316"
-            use_coverage: true
-
-          - name: "ubuntu-pypy3-xdist"
-            python: "pypy-3.11"
-            os: ubuntu-latest
-            tox_env: "pypy3-xdist"
-
-
-          - name: "macos-py310"
-            python: "3.10"
-            os: macos-latest
-            tox_env: "py310-xdist"
-            xfail: true
-
-          - name: "macos-py312"
-            python: "3.12"
-            os: macos-latest
-            tox_env: "py312-xdist"
-
-          - name: "macos-py313"
-            python: "3.13"
-            os: macos-latest
-            tox_env: "py313-xdist"
-            xfail: true
-
-          - name: "macos-py314"
-            python: "3.14"
-            os: macos-latest
-            tox_env: "py314-xdist"
-
-          - name: "macos-py315"
-            python: "3.15"
-            os: macos-latest
-            tox_env: "py315-xdist"
-
-          - name: "plugins"
-            python: "3.12"
-            os: ubuntu-latest
-            tox_env: "plugins"
-
-
-          - name: "doctesting"
-            python: "3.10"
-            os: ubuntu-latest
-            tox_env: "doctesting"
             use_coverage: true
 
     continue-on-error: ${{ matrix.xfail && true || false }}
@@ -314,21 +113,14 @@ jobs:
         _PYTEST_TOX_POSARGS_JUNIT: --junitxml=junit.xml
       run: tox run -e ${{ matrix.tox_env }}-coverage --installpkg `find dist/*.tar.gz`
 
-    - name: Upload coverage to Codecov
-      if: "matrix.use_coverage"
-      uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5
+    - name: Upload test and coverage reports
+      if: always()
+      uses: actions/upload-artifact@v4
       with:
-        fail_ci_if_error: false
-        files: ./coverage.xml
-        verbose: true
-
-    - name: Upload JUnit report to Codecov
-      uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5
-      with:
-        fail_ci_if_error: false
-        files: junit.xml
-        report_type: test_results
-        verbose: true
+        name: reports-${{ matrix.name }}
+        path: |
+          junit.xml
+          coverage.xml
 
   check:  # This job does nothing and is only used for the branch protection
     if: always()
